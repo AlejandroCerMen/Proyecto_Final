@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Nevera Sostenible — La Olla Virtual</title>
+  <title>Tu Nevera Sostenible — La olla virtual</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header>
-    <h1>Tu Nevera Sostenible</h1>
-    <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    <div class="caja-cabecera">
+      <h1>Tu Nevera Sostenible</h1>
+      <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    </div>
   </header>
   <nav>
     <ul>
-      <li><a href="index.html">1. Inicio y Mi Nevera</a></li>
-      <li><a href="recetas.html" class="activo">2. La Olla Virtual (Recetas)</a></li>
-      <li><a href="impacto.html">3. Calculadora de Impacto</a></li>
-      <li><a href="donaciones.html">4. Red Solidaria y Puntos</a></li>
+      <li><a href="index.html">1. Inicio y mi nevera</a></li>
+      <li><a href="recetas.html" class="activo">2. La olla virtual</a></li>
+      <li><a href="impacto.html">3. Calculadora de impacto</a></li>
+      <li><a href="donaciones.html">4. Red solidaria</a></li>
     </ul>
   </nav>
   <main>
     <section class="bloque-intro">
-      <h2>2. La Olla Virtual de Aprovechamiento</h2>
+      <h2>2. La olla virtual de aprovechamiento</h2>
       <p>
         Arrastra ingredientes desde la despensa hasta la olla y pulsa el botón para ver una receta de aprovechamiento.
       </p>
     </section>
     <section class="contenedor-juego">
       <div class="panel-despensa">
-        <h3>Despensa de Ingredientes</h3>
+        <h3>Despensa de ingredientes</h3>
         <p>Arrastra un ingrediente hacia la olla:</p>
         <div id="contenedor-despensa" class="lista-ingredientes">
           <div id="ing-arroz" class="ingrediente-item" data-tipo="arroz">Arroz de la Albufera</div>
@@ -41,15 +43,15 @@
         </div>
       </div>
       <div class="panel-olla">
-        <h3>La Olla Virtual</h3>
+        <h3>La olla virtual</h3>
         <p>Suelta aquí los ingredientes:</p>
         <div id="zona-olla" class="zona-drop">
           <p id="texto-olla-vacia">Arrastra y suelta ingredientes aquí</p>
           <div id="ingredientes-olla" class="ingredientes-en-olla"></div>
         </div>
         <div class="panel-botones">
-          <button type="button" id="btn-cocinar" class="btn-secundario">Cocinar Receta</button>
-          <button type="button" id="btn-reiniciar-olla" class="btn-peligro">Vaciar Olla</button>
+          <button type="button" id="btn-cocinar">Cocinar receta</button>
+          <button type="button" id="btn-reiniciar-olla" class="btn-peligro">Vaciar olla</button>
         </div>
       </div>
     </section>
@@ -62,7 +64,7 @@
   </main>
   <footer>
     <p><strong>Tu Nevera Sostenible</strong></p>
-    <p>Programación Web y Sistemas Inmersivos — UPV</p>
+    <p>Programación web y sistemas inmersivos — UPV</p>
     <p><img src="img/logo-upv.jpg" alt="Logotipo UPV" width="120" height="45"></p>
   </footer>
   <script src="js/recetas.js"></script>

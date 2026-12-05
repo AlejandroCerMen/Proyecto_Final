@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Nevera Sostenible — Inicio y Mi Nevera</title>
+  <title>Tu Nevera Sostenible — Inicio y mi nevera</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header>
-    <h1>Tu Nevera Sostenible</h1>
-    <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    <div class="caja-cabecera">
+      <h1>Tu Nevera Sostenible</h1>
+      <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    </div>
   </header>
   <nav>
     <ul>
-      <li><a href="index.html" class="activo">1. Inicio y Mi Nevera</a></li>
-      <li><a href="recetas.html">2. La Olla Virtual (Recetas)</a></li>
-      <li><a href="impacto.html">3. Calculadora de Impacto</a></li>
-      <li><a href="donaciones.html">4. Red Solidaria y Puntos</a></li>
+      <li><a href="index.html" class="activo">1. Inicio y mi nevera</a></li>
+      <li><a href="recetas.html">2. La olla virtual</a></li>
+      <li><a href="impacto.html">3. Calculadora de impacto</a></li>
+      <li><a href="donaciones.html">4. Red solidaria</a></li>
     </ul>
   </nav>
   <main>
@@ -27,19 +29,18 @@
       </p>
       <p>
         Este proyecto se enmarca en los Objetivos de Desarrollo Sostenible, concretamente en <br>
-        <strong class="ods-texto">ODS 2: Hambre Cero</strong> y
-        <strong class="ods-texto">ODS 12: Consumo Responsable</strong>.
+        <strong class="ods-texto">ODS 2: hambre cero</strong> y
+        <strong class="ods-texto">ODS 12: consumo responsable</strong>.
       </p>
     </section>
     <section class="bloque-intro">
-      <h2>Mi Nevera</h2>
+      <h2>Mi nevera</h2>
       <p>
         Controla los alimentos que tienes y revisa los que están cerca de caducar.
       </p>
       <div class="panel-botones">
-        <button type="button" id="btn-toggle-consejo">Mostrar Consejos de Conservación</button>
-        <button type="button" id="btn-modo-alerta">Activar Modo Alerta de Caducidad</button>
-        <button type="button" id="btn-reordenar">Mover Alimentos Urgentes al Principio</button>
+        <button type="button" id="btn-toggle-consejo">Mostrar consejos de conservación</button>
+        <button type="button" id="btn-reordenar">Mover alimentos urgentes al principio</button>
       </div>
       <div id="caja-consejos" class="caja-consejo" style="display: none;">
         <h4>Consejos de conservación:</h4>
@@ -55,73 +56,82 @@
         Urgentes: <strong id="total-urgentes">2</strong>
       </p>
       <form id="form-alimento">
-        <fieldset>
-          <legend>Añadir Alimento</legend>
-          <div class="fila-formulario">
-            <div class="grupo-campo">
-              <label for="input-alimento">Nombre del alimento:</label>
-              <input type="text" id="input-alimento" placeholder="Ej. Tomates">
-            </div>
-            <div class="grupo-campo">
-              <label for="select-categoria">Categoría:</label>
-              <select id="select-categoria">
-                <option value="Frutas y Verduras">Frutas y Verduras</option>
-                <option value="Lácteos y Huevos">Lácteos y Huevos</option>
-                <option value="Cereales y Pan">Cereales y Pan</option>
-                <option value="Legumbres">Legumbres</option>
-                <option value="Proteínas y Carnes">Proteínas y Carnes</option>
-              </select>
-            </div>
-            <div class="grupo-campo">
-              <label for="input-fecha">Fecha de caducidad:</label>
-              <input type="date" id="input-fecha">
-            </div>
-            <div class="grupo-campo">
-              <label for="input-cantidad">Cantidad:</label>
-              <input type="number" id="input-cantidad" value="1" min="1">
-            </div>
+        <h3>Añadir alimento</h3>
+        <div class="fila-formulario">
+          <div class="grupo-campo">
+            <label for="input-alimento">Nombre del alimento:</label>
+            <input type="text" id="input-alimento" placeholder="Ej. Tomates">
           </div>
-          <button type="button" id="btn-anadir">Añadir a la Nevera</button>
-        </fieldset>
+          <div class="grupo-campo">
+            <label for="select-categoria">Categoría:</label>
+            <select id="select-categoria">
+              <option value="Frutas y Verduras">Frutas y verduras</option>
+              <option value="Lácteos y Huevos">Lácteos y huevos</option>
+              <option value="Cereales y Pan">Cereales y pan</option>
+              <option value="Legumbres">Legumbres</option>
+              <option value="Proteínas y Carnes">Proteínas y carnes</option>
+            </select>
+          </div>
+          <div class="grupo-campo">
+            <label for="input-fecha">Fecha de caducidad:</label>
+            <input type="date" id="input-fecha">
+          </div>
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-campo">
+            <label for="input-cantidad">Cantidad:</label>
+            <input type="number" id="input-cantidad" value="1" min="1">
+          </div>
+          <div class="grupo-campo">
+            <label for="select-unidad">Unidad:</label>
+            <select id="select-unidad">
+              <option value="unidades">unidades</option>
+              <option value="kg">kg</option>
+              <option value="litros">litros</option>
+              <option value="paquetes">paquetes</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="btn-anadir">Añadir a la nevera</button>
       </form>
-      <h3>Inventario Actual</h3>
+      <h3>Inventario actual</h3>
       <div class="tabla-contenedor">
         <table id="tabla-alimentos">
           <thead>
             <tr>
               <th>Alimento</th>
               <th>Categoría</th>
-              <th>Fecha Límite</th>
+              <th>Fecha límite</th>
               <th>Estado</th>
               <th>Acción</th>
             </tr>
           </thead>
           <tbody id="cuerpo-tabla-alimentos">
             <tr data-estado="muy-urgente">
-              <td><strong>Leche fresca</strong> (1 litro)</td>
-              <td>Lácteos y Huevos</td>
-              <td>2026-11-18</td>
+              <td><strong>Leche fresca</strong> (1 litros)</td>
+              <td>Lácteos y huevos</td>
+              <td>2026-12-06</td>
               <td><span class="etiqueta-estado estado-caducando">¡Consumir ya!</span></td>
               <td><button type="button" class="btn-peligro btn-eliminar">Eliminar</button></td>
             </tr>
             <tr data-estado="urgente">
-              <td><strong>Tomates</strong> (4 piezas)</td>
-              <td>Frutas y Verduras</td>
-              <td>2026-11-20</td>
+              <td><strong>Tomates</strong> (4 unidades)</td>
+              <td>Frutas y verduras</td>
+              <td>2026-12-08</td>
               <td><span class="etiqueta-estado estado-pronto">Próximo a vencer</span></td>
               <td><button type="button" class="btn-peligro btn-eliminar">Eliminar</button></td>
             </tr>
             <tr data-estado="optimo">
-              <td><strong>Arroz</strong> (1 paquete)</td>
-              <td>Cereales y Pan</td>
-              <td>2027-02-15</td>
+              <td><strong>Arroz</strong> (1 paquetes)</td>
+              <td>Cereales y pan</td>
+              <td>2027-01-10</td>
               <td><span class="etiqueta-estado estado-optimo">Óptimo</span></td>
               <td><button type="button" class="btn-peligro btn-eliminar">Eliminar</button></td>
             </tr>
             <tr data-estado="optimo">
-              <td><strong>Naranjas</strong> (6 piezas)</td>
-              <td>Frutas y Verduras</td>
-              <td>2026-11-28</td>
+              <td><strong>Naranjas</strong> (6 unidades)</td>
+              <td>Frutas y verduras</td>
+              <td>2026-12-15</td>
               <td><span class="etiqueta-estado estado-optimo">Óptimo</span></td>
               <td><button type="button" class="btn-peligro btn-eliminar">Eliminar</button></td>
             </tr>
@@ -129,34 +139,34 @@
         </table>
       </div>
     </section>
-    <h2 class="seccion-titulo">Otras Secciones</h2>
+    <h2 class="seccion-titulo">Otras secciones</h2>
     <div class="grid-secciones">
       <article class="tarjeta-menu">
         <div>
-          <h3>2. La Olla Virtual</h3>
+          <h3>2. La olla virtual</h3>
           <p>Arrastra ingredientes a la olla para ver ideas de recetas de aprovechamiento.</p>
         </div>
-        <a href="recetas.html" class="btn">Ir a Recetas</a>
+        <a href="recetas.html" class="btn">Ir a recetas</a>
       </article>
       <article class="tarjeta-menu">
         <div>
-          <h3>3. Calculadora de Impacto</h3>
-          <p>Calcula comida salvada, CO₂ evitado y ahorro estimado al año.</p>
+          <h3>3. Calculadora de impacto</h3>
+          <p>Calcula alimentos aprovechados y CO₂ evitado al año.</p>
         </div>
-        <a href="impacto.html" class="btn">Ir a Impacto</a>
+        <a href="impacto.html" class="btn">Ir a impacto</a>
       </article>
       <article class="tarjeta-menu">
         <div>
-          <h3>4. Red Solidaria y Puntos</h3>
+          <h3>4. Red solidaria</h3>
           <p>Consulta puntos de recogida y registra donaciones en València.</p>
         </div>
-        <a href="donaciones.html" class="btn">Ir a Donaciones</a>
+        <a href="donaciones.html" class="btn">Ir a donaciones</a>
       </article>
     </div>
   </main>
   <footer>
     <p><strong>Tu Nevera Sostenible</strong></p>
-    <p>Programación Web y Sistemas Inmersivos — UPV</p>
+    <p>Programación web y sistemas inmersivos — UPV</p>
     <p><img src="img/logo-upv.jpg" alt="Logotipo UPV" width="120" height="45"></p>
   </footer>
   <script src="js/nevera.js"></script>

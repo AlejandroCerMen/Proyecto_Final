@@ -6,31 +6,39 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f0f4f8;
-  color: #222;
-  line-height: 1.5;
+  background-color: aliceblue;
+  color: black;
+  line-height: 24px;
 }
 
 header {
-  background-image: linear-gradient(rgba(18, 40, 62, 0.72), rgba(18, 40, 62, 0.72)), url("../img/imagen_header.jpg");
+  background-image: url("../img/imagen_header.jpg");
   background-size: cover;
   background-position: center;
   color: white;
-  padding: 35px 20px;
+  padding: 40px 20px;
   text-align: center;
 }
 
+.caja-cabecera {
+  display: inline-block;
+  background-color: midnightblue;
+  padding: 12px 24px;
+  border: 1px solid white;
+  text-shadow: 1px 1px 2px black;
+}
+
 header h1 {
-  font-size: 2rem;
-  margin-bottom: 5px;
+  font-size: 32px;
+  margin-bottom: 4px;
 }
 
 header p {
-  font-size: 1rem;
+  font-size: 16px;
 }
 
 nav {
-  background-color: #12283e;
+  background-color: midnightblue;
 }
 
 nav ul {
@@ -50,7 +58,7 @@ nav a {
 
 nav a:hover,
 nav a.activo {
-  background-color: #0284c7;
+  background-color: dodgerblue;
 }
 
 main {
@@ -61,39 +69,43 @@ main {
 
 .bloque-intro,
 .tarjeta-menu,
-form,
 .panel-despensa,
 .panel-olla,
 .caja-receta-resultado,
 .tarjeta-metrica {
   background-color: white;
-  border: 1px solid #ccc;
+  border: 1px solid silver;
   padding: 20px;
   margin-bottom: 20px;
 }
 
-.bloque-intro h2,
-.seccion-titulo,
-.panel-despensa h3,
-.panel-olla h3,
-.caja-receta-resultado h3 {
-  color: #1e3a5f;
+form {
+  background-color: white;
+  border: 1px solid gray;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+h2,
+h3,
+form h3 {
+  color: darkslateblue;
   margin-bottom: 10px;
 }
 
-.bloque-intro p,
-.tarjeta-menu p {
+p {
   margin-bottom: 10px;
 }
 
 .ods-texto {
-  color: #0284c7;
+  color: dodgerblue;
 }
 
 .panel-botones,
 .grid-secciones,
 .contenedor-juego,
-.panel-metricas {
+.panel-metricas,
+.fila-formulario {
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
@@ -107,10 +119,10 @@ form,
 .badge {
   display: inline-block;
   padding: 4px 10px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: bold;
   color: white;
-  background-color: #0284c7;
+  background-color: dodgerblue;
 }
 
 .tarjeta-menu {
@@ -120,22 +132,22 @@ form,
   justify-content: space-between;
 }
 
-.tarjeta-menu h3 {
-  color: #1e3a5f;
-  margin-bottom: 8px;
+.tarjeta-menu ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
 }
 
 .btn,
 button,
 input[type="button"] {
   display: inline-block;
-  background-color: #0284c7;
+  background-color: dodgerblue;
   color: white;
   text-decoration: none;
   padding: 8px 16px;
   border: none;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -143,32 +155,15 @@ input[type="button"] {
 .btn:hover,
 button:hover,
 input[type="button"]:hover {
-  background-color: #0369a1;
+  background-color: steelblue;
 }
 
 .btn-peligro {
-  background-color: #c53030;
+  background-color: firebrick;
 }
 
 .btn-peligro:hover {
-  background-color: #9b2c2c;
-}
-
-fieldset {
-  border: 1px solid #ccc;
-  padding: 15px;
-}
-
-legend {
-  font-weight: bold;
-  color: #1e3a5f;
-  padding: 0 6px;
-}
-
-.fila-formulario {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
+  background-color: darkred;
 }
 
 .grupo-campo {
@@ -180,16 +175,16 @@ legend {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 .grupo-campo input,
 .grupo-campo select {
   width: 100%;
   padding: 8px;
-  border: 1px solid #bbb;
+  border: 1px solid darkgray;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 15px;
 }
 
 .grupo-campo input[type="checkbox"] {
@@ -205,73 +200,72 @@ table {
   width: 100%;
   border-collapse: collapse;
   background-color: white;
-  border: 1px solid #ccc;
+  border: 1px solid silver;
 }
 
 th,
 td {
   padding: 10px 12px;
   text-align: left;
-  border: 1px solid #ddd;
+  border: 1px solid lightgray;
 }
 
 th {
-  background-color: #1e3a5f;
+  background-color: darkslateblue;
   color: white;
 }
 
 tr:nth-child(even) {
-  background-color: #f8fafc;
-}
-
-.fila-urgente {
-  background-color: #fff3cd;
-  border-left: 4px solid orange;
-}
-
-.fila-muy-urgente {
-  background-color: #ffe5e5;
-  border-left: 4px solid red;
+  background-color: whitesmoke;
 }
 
 .etiqueta-estado {
   display: inline-block;
   padding: 2px 8px;
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: bold;
 }
 
 .estado-optimo {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: honeydew;
+  color: darkgreen;
 }
 
 .estado-pronto {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: lemonchiffon;
+  color: saddlebrown;
 }
 
 .estado-caducando {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: mistyrose;
+  color: darkred;
 }
 
 .caja-consejo {
-  background-color: #e0f2fe;
-  border-left: 4px solid #0284c7;
-  padding: 12px 15px;
+  background-color: azure;
+  border-left: 4px solid dodgerblue;
+  padding: 14px 18px;
   margin-bottom: 15px;
 }
 
 .caja-consejo h4 {
-  color: #0369a1;
-  margin-bottom: 5px;
+  color: steelblue;
+  margin-bottom: 8px;
+}
+
+.caja-consejo ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+
+.caja-consejo li {
+  margin-bottom: 4px;
 }
 
 .caja-exito {
-  background-color: #dcfce7;
-  border-left: 4px solid #16a34a;
-  color: #14532d;
+  background-color: honeydew;
+  border-left: 4px solid forestgreen;
+  color: darkgreen;
   padding: 12px 15px;
   margin: 15px 0;
 }
@@ -287,29 +281,29 @@ tr:nth-child(even) {
   flex-wrap: wrap;
   min-height: 110px;
   padding: 10px;
-  background-color: #f8fafc;
-  border: 2px dashed #bbb;
+  background-color: whitesmoke;
+  border: 2px dashed darkgray;
 }
 
 .ingrediente-item {
-  background-color: #e2e8f0;
-  border: 1px solid #999;
+  background-color: gainsboro;
+  border: 1px solid gray;
   padding: 6px 12px;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: 14px;
   cursor: grab;
 }
 
 .zona-drop {
   min-height: 160px;
-  background-color: #eaf2f9;
-  border: 2px dashed #0284c7;
+  background-color: aliceblue;
+  border: 2px dashed dodgerblue;
   padding: 15px;
   text-align: center;
 }
 
 .zona-drop.drag-sobre {
-  background-color: #bae6fd;
+  background-color: lightblue;
 }
 
 .ingredientes-en-olla {
@@ -321,29 +315,29 @@ tr:nth-child(even) {
 
 .tarjeta-metrica {
   flex: 1 1 180px;
-  border-top: 4px solid #0284c7;
+  border-top: 4px solid dodgerblue;
   text-align: center;
 }
 
-.tarjeta-metrica .valor-metrica {
-  font-size: 1.8rem;
+.valor-metrica {
+  font-size: 28px;
   font-weight: bold;
-  color: #1e3a5f;
+  color: darkslateblue;
   margin: 8px 0;
 }
 
-.tarjeta-metrica .unidad-metrica {
-  font-size: 0.85rem;
-  color: #555;
+.unidad-metrica {
+  font-size: 14px;
+  color: dimgray;
 }
 
 footer {
-  background-color: #12283e;
+  background-color: midnightblue;
   color: white;
   text-align: center;
   padding: 18px 15px;
   margin-top: 30px;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 footer p {

@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Nevera Sostenible — Calculadora de Impacto</title>
+  <title>Tu Nevera Sostenible — Calculadora de impacto</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header>
-    <h1>Tu Nevera Sostenible</h1>
-    <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    <div class="caja-cabecera">
+      <h1>Tu Nevera Sostenible</h1>
+      <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+    </div>
   </header>
   <nav>
     <ul>
-      <li><a href="index.html">1. Inicio y Mi Nevera</a></li>
-      <li><a href="recetas.html">2. La Olla Virtual (Recetas)</a></li>
-      <li><a href="impacto.html" class="activo">3. Calculadora de Impacto</a></li>
-      <li><a href="donaciones.html">4. Red Solidaria y Puntos</a></li>
+      <li><a href="index.html">1. Inicio y mi nevera</a></li>
+      <li><a href="recetas.html">2. La olla virtual</a></li>
+      <li><a href="impacto.html" class="activo">3. Calculadora de impacto</a></li>
+      <li><a href="donaciones.html">4. Red solidaria</a></li>
     </ul>
   </nav>
   <main>
     <section class="bloque-intro">
-      <h2>3. Calculadora de Impacto</h2>
+      <h2>3. Calculadora de impacto</h2>
       <p>
         Aprovechar comida evita desperdicio y reduce emisiones de CO₂.
       </p>
@@ -30,53 +32,51 @@
       </p>
     </section>
     <form id="form-calculadora">
-      <fieldset>
-        <legend>Datos Semanales del Hogar</legend>
+      <h3>Datos semanales del hogar</h3>
+      <div class="grupo-campo">
+        <label for="slider-kilos">
+          Comida aprovechada a la semana en casa:
+          <strong id="valor-kilos-slider">2.5 kg</strong>
+        </label>
+        <input type="range" id="slider-kilos" min="0.5" max="10" step="0.5" value="2.5">
+      </div>
+      <div class="fila-formulario">
         <div class="grupo-campo">
-          <label for="slider-kilos">
-            Comida aprovechada a la semana en casa:
-            <strong id="valor-kilos-slider">2.5 kg</strong>
-          </label>
-          <input type="range" id="slider-kilos" min="0.5" max="10" step="0.5" value="2.5">
+          <label for="input-personas">Personas en casa:</label>
+          <input type="number" id="input-personas" min="1" max="10" value="2">
         </div>
-        <div class="fila-formulario">
-          <div class="grupo-campo">
-            <label for="input-personas">Personas en casa:</label>
-            <input type="number" id="input-personas" min="1" max="10" value="2">
-          </div>
-          <div class="grupo-campo">
-            <label for="select-tipo-alimento">Tipo de comida principal:</label>
-            <select id="select-tipo-alimento">
-              <option value="2.0">Frutas y verduras (2.0 kg CO₂/kg)</option>
-              <option value="3.5" selected>Dieta variada (3.5 kg CO₂/kg)</option>
-              <option value="5.5">Carnes, pescados y lácteos (5.5 kg CO₂/kg)</option>
-            </select>
-          </div>
+        <div class="grupo-campo">
+          <label for="select-tipo-alimento">Tipo de comida principal:</label>
+          <select id="select-tipo-alimento">
+            <option value="2.0">Frutas y verduras (2.0 kg CO₂/kg)</option>
+            <option value="3.5" selected>Dieta variada (3.5 kg CO₂/kg)</option>
+            <option value="5.5">Carnes, pescados y lácteos (5.5 kg CO₂/kg)</option>
+          </select>
         </div>
-      </fieldset>
+      </div>
     </form>
-    <h2 class="seccion-titulo">Resultados al Año</h2>
+    <h2 class="seccion-titulo">Resultados al año</h2>
     <div class="panel-metricas">
       <div class="tarjeta-metrica">
-        <h3>Comida Salvada</h3>
-        <div id="res-kilos-anio" class="valor-metrica">130</div>
+        <h3>Alimentos aprovechados</h3>
+        <div id="res-kilos-ano" class="valor-metrica">130</div>
         <div class="unidad-metrica">kg / año en total</div>
       </div>
       <div class="tarjeta-metrica">
-        <h3>CO₂ Evitado</h3>
-        <div id="res-co2-anio" class="valor-metrica">455</div>
+        <h3>CO₂ evitado</h3>
+        <div id="res-co2-ano" class="valor-metrica">455</div>
         <div class="unidad-metrica">kg CO₂ eq / año</div>
       </div>
     </div>
     <section class="bloque-intro">
-      <h3>Nivel de Sostenibilidad</h3>
-      <p><span id="badge-nivel-sostenible" class="badge">Nivel 2: Guardián de la Huerta</span></p>
+      <h3>Nivel de sostenibilidad</h3>
+      <p><span id="badge-nivel-sostenible" class="badge">Nivel 2: guardián de la huerta</span></p>
       <p id="mensaje-nivel">Buen aprovechamiento: 65 kg/año por persona (Dieta variada (3.5 kg CO₂/kg)).</p>
     </section>
   </main>
   <footer>
     <p><strong>Tu Nevera Sostenible</strong></p>
-    <p>Programación Web y Sistemas Inmersivos — UPV</p>
+    <p>Programación web y sistemas inmersivos — UPV</p>
     <p><img src="img/logo-upv.jpg" alt="Logotipo UPV" width="120" height="45"></p>
   </footer>
   <script src="js/impacto.js"></script>

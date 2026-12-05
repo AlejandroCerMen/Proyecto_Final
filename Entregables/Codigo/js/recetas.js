@@ -1,123 +1,127 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const despensa = document.getElementById("contenedor-despensa");
-  const olla = document.getElementById("zona-olla");
-  const listaOlla = document.getElementById("ingredientes-olla");
-  const textoOllaVacia = document.getElementById("texto-olla-vacia");
-  const btnCocinar = document.getElementById("btn-cocinar");
-  const btnReiniciar = document.getElementById("btn-reiniciar-olla");
-  const panelResultado = document.getElementById("resultado-receta");
-  const tituloReceta = document.getElementById("titulo-receta");
-  const descReceta = document.getElementById("desc-receta");
-  const pasosReceta = document.getElementById("pasos-receta");
+const contenedorDespensa = document.getElementById("contenedor-despensa");
+const zonaOlla = document.getElementById("zona-olla");
+const ingredientesOlla = document.getElementById("ingredientes-olla");
+const textoOllaVacia = document.getElementById("texto-olla-vacia");
+const btnCocinar = document.getElementById("btn-cocinar");
+const btnReiniciar = document.getElementById("btn-reiniciar-olla");
+const cajaResultado = document.getElementById("resultado-receta");
+const tituloReceta = document.getElementById("titulo-receta");
+const descReceta = document.getElementById("desc-receta");
+const pasosReceta = document.getElementById("pasos-receta");
 
-  const ingredientes = despensa.getElementsByTagName("div");
+let ingredienteArrastrado = null;
 
-  for (let i = 0; i < ingredientes.length; i++) {
-    const ingrediente = ingredientes[i];
-    ingrediente.draggable = true;
-    ingrediente.ondragstart = function (e) {
-      e.dataTransfer.setData("text/plain", this.id);
-    };
+function prepararIngrediente(elemento) {
+  elemento.setAttribute("draggable", "true");
+
+  elemento.ondragstart = function () {
+    ingredienteArrastrado = this;
+  };
+}
+
+function actualizarTextoOlla() {
+  const itemsEnOlla = ingredientesOlla.getElementsByTagName("div");
+  if (itemsEnOlla.length > 0) {
+    textoOllaVacia.style.display = "none";
+  } else {
+    textoOllaVacia.style.display = "block";
+  }
+}
+
+zonaOlla.ondragover = function (evento) {
+  evento.preventDefault();
+  zonaOlla.className = "zona-drop drag-sobre";
+};
+
+zonaOlla.ondragleave = function () {
+  zonaOlla.className = "zona-drop";
+};
+
+zonaOlla.ondrop = function (evento) {
+  evento.preventDefault();
+  zonaOlla.className = "zona-drop";
+
+  if (ingredienteArrastrado && ingredienteArrastrado.parentNode !== ingredientesOlla) {
+    ingredientesOlla.appendChild(ingredienteArrastrado);
+    actualizarTextoOlla();
+  }
+};
+
+btnCocinar.onclick = function () {
+  const itemsEnOlla = ingredientesOlla.getElementsByTagName("div");
+
+  if (itemsEnOlla.length === 0) {
+    alert("Arrastra al menos un ingrediente a la olla antes de cocinar.");
+    return;
   }
 
-  olla.ondragover = function (e) {
-    e.preventDefault();
-    olla.classList.add("drag-sobre");
-  };
+  const hay = {};
+  for (let i = 0; i < itemsEnOlla.length; i++) {
+    const tipo = itemsEnOlla[i].getAttribute("data-tipo");
+    hay[tipo] = true;
+  }
 
-  olla.ondragleave = function () {
-    olla.classList.remove("drag-sobre");
-  };
+  let nombre = "Salteado de aprovechamiento";
+  let descripcion = "Receta rápida para aprovechar los ingredientes que tienes a punto.";
+  const pasos = [];
 
-  olla.ondrop = function (e) {
-    e.preventDefault();
-    olla.classList.remove("drag-sobre");
-    const idIngrediente = e.dataTransfer.getData("text/plain");
-    const elemento = document.getElementById(idIngrediente);
+  if (hay.arroz && (hay.verdura || hay.pollo || hay.tomate)) {
+    nombre = "Arroz de aprovechamiento al estilo de la casa";
+    descripcion = "Aprovecha el arroz y los ingredientes que tienes en la nevera en una sola olla.";
+    pasos.push("Haz un sofrito con tomate maduro y las verduras o el pollo que tengas.");
+    pasos.push("Incorpora el arroz y rehoga un par de minutos.");
+    pasos.push("Añade agua o caldo y cuece hasta que el arroz esté en su punto.");
+  } else if (hay.garbanzos && (hay.verdura || hay.tomate)) {
+    nombre = "Potaje rápido de garbanzos y verduras";
+    descripcion = "Plato de cuchara sencillo y nutritivo con garbanzos cocidos y verduras.";
+    pasos.push("Sofríe las verduras y el tomate en una cazuela con un poco de aceite.");
+    pasos.push("Añade los garbanzos cocidos ya escurridos.");
+    pasos.push("Cubre con caldo o agua, deja hervir unos minutos y sirve caliente.");
+  } else if (hay.pan && hay.leche) {
+    nombre = "Torrijas o pan con leche de aprovechamiento";
+    descripcion = "Ideal para aprovechar el pan del día anterior y la leche fresca.";
+    pasos.push("Corta el pan del día anterior en rebanadas.");
+    pasos.push("Moja las rebanadas en la leche fresca.");
+    pasos.push("Dóralas en una sartén con un poco de aceite o mantequilla.");
+  } else if (hay.pan && hay.tomate) {
+    nombre = "Tostadas con tomate triturado";
+    descripcion = "Solución rápida para dar salida a tomates maduros y pan del día anterior.";
+    pasos.push("Tuesta las rebanadas de pan.");
+    pasos.push("Tritura o ralla los tomates maduros con un poco de aceite y sal.");
+    pasos.push("Reparte el tomate sobre el pan y sirve.");
+  } else {
+    pasos.push("Lava y trocea los ingredientes seleccionados.");
+    pasos.push("Cocínalos en sartén u olla a fuego medio hasta que estén tiernos.");
+    pasos.push("Ajusta de sal y especias al gusto antes de servir.");
+  }
 
-    if (elemento) {
-      textoOllaVacia.style.display = "none";
-      listaOlla.appendChild(elemento);
-    }
-  };
+  tituloReceta.textContent = nombre;
+  descReceta.textContent = descripcion;
+  pasosReceta.innerHTML = "";
 
-  btnCocinar.onclick = function () {
-    const elementosOlla = listaOlla.getElementsByTagName("div");
+  for (let j = 0; j < pasos.length; j++) {
+    const li = document.createElement("li");
+    li.textContent = pasos[j];
+    pasosReceta.appendChild(li);
+  }
 
-    if (elementosOlla.length === 0) {
-      alert("La olla está vacía. Arrastra algún ingrediente primero.");
-      return;
-    }
+  cajaResultado.style.display = "block";
+};
 
-    const tipos = [];
-    for (let i = 0; i < elementosOlla.length; i++) {
-      tipos.push(elementosOlla[i].getAttribute("data-tipo"));
-    }
+btnReiniciar.onclick = function () {
+  const itemsEnOlla = ingredientesOlla.getElementsByTagName("div");
 
-    let receta = {
-      titulo: "Salteado Rápido de Aprovechamiento",
-      descripcion: "Receta sencilla para aprovechar lo que tienes en la nevera.",
-      pasos: [
-        "Pon un poco de aceite en una sartén y caliéntalo.",
-        "Añade los ingredientes troceados y saltéalos unos minutos.",
-        "Echa sal y especias al gusto y sírvelo caliente."
-      ]
-    };
+  while (itemsEnOlla.length > 0) {
+    contenedorDespensa.appendChild(itemsEnOlla[0]);
+  }
 
-    if (tipos.indexOf("arroz") !== -1 && (tipos.indexOf("verdura") !== -1 || tipos.indexOf("tomate") !== -1)) {
-      receta = {
-        titulo: "Arroz Meloso de la Huerta",
-        descripcion: "Para aprovechar verduras o tomates maduros con arroz.",
-        pasos: [
-          "Sofríe el tomate y las verduras en una cazuela.",
-          "Añade agua o caldo y lleva a ebullición.",
-          "Echa el arroz y cuece unos 16-18 minutos.",
-          "Deja reposar un par de minutos antes de servir."
-        ]
-      };
-    } else if (tipos.indexOf("pan") !== -1 && tipos.indexOf("leche") !== -1) {
-      receta = {
-        titulo: "Torrijas Caseras",
-        descripcion: "Ideal para aprovechar el pan del día anterior.",
-        pasos: [
-          "Corta el pan en rebanadas.",
-          "Calienta la leche con canela o cáscara de naranja.",
-          "Moja el pan en la leche y dóralo en la sartén."
-        ]
-      };
-    } else if (tipos.indexOf("garbanzos") !== -1 || tipos.indexOf("pollo") !== -1) {
-      receta = {
-        titulo: "Ropa Vieja",
-        descripcion: "Aprovechamiento de restos de pollo o garbanzos cocidos.",
-        pasos: [
-          "Desmenuza el pollo si tienes.",
-          "Saltea todo junto en una sartén con un poco de aceite y ajo.",
-          "Sirve caliente."
-        ]
-      };
-    }
+  actualizarTextoOlla();
+  cajaResultado.style.display = "none";
+};
 
-    tituloReceta.textContent = receta.titulo;
-    descReceta.textContent = receta.descripcion;
-    pasosReceta.innerHTML = "";
+const ingredientesIniciales = contenedorDespensa.getElementsByTagName("div");
+for (let i = 0; i < ingredientesIniciales.length; i++) {
+  prepararIngrediente(ingredientesIniciales[i]);
+}
 
-    for (let i = 0; i < receta.pasos.length; i++) {
-      const li = document.createElement("li");
-      li.textContent = receta.pasos[i];
-      pasosReceta.appendChild(li);
-    }
-
-    panelResultado.style.display = "block";
-  };
-
-  btnReiniciar.onclick = function () {
-    const elementosOlla = listaOlla.getElementsByTagName("div");
-
-    for (let i = elementosOlla.length - 1; i >= 0; i--) {
-      despensa.appendChild(elementosOlla[i]);
-    }
-
-    textoOllaVacia.style.display = "block";
-    panelResultado.style.display = "none";
-  };
-});
+actualizarTextoOlla();
