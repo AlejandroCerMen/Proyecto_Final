@@ -1,206 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tu Nevera Sostenible — Red Solidaria y Puntos | UPV</title>
-    
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Nevera Sostenible — Red Solidaria y Puntos</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-
-    <header>
-        <h1>Tu Nevera Sostenible</h1>
-        <p>Aprovechamiento de alimentos y consumo responsable en València</p>
-    </header>
-
-    <nav>
-        <ul>
-            <li><a href="index.html">1. Inicio y Mi Nevera</a></li>
-            <li><a href="recetas.html">2. La Olla Virtual (Recetas)</a></li>
-            <li><a href="impacto.html">3. Calculadora de Impacto</a></li>
-            <li><a href="donaciones.html" class="activo">4. Red Solidaria y Puntos</a></li>
-        </ul>
-    </nav>
-
-    <main>
-
-        <section class="bloque-intro">
-            <h2>4. Red Solidaria y Puntos de Entrega en València</h2>
-            <p>
-                Si tienes excedentes de comida en perfecto estado que no vas a consumir antes de que venzan, 
-                no los tires. A través de esta red colaborativa conectamos a ciudadanos y estudiantes con 
-                comedores sociales y bancos de alimentos locales de València, contribuyendo directamente al 
-                <strong>ODS 2: Hambre Cero</strong>.
-            </p>
-            <p>
-                Puedes consultar los puntos activos en el mapa, filtrar la tabla de centros y registrar tu donación 
-                mediante el formulario inferior.
-            </p>
-        </section>
-
-        <section class="contenedor-multimedia">
-            <h3>Mapa de Puntos de Donación en València</h3>
-            <p style="margin-bottom: 12px; font-size: 0.95rem; color: #52677b;">
-                Localización geográfica de los principales centros receptores de alimentos. Por defecto se muestran todos los puntos a la vez; puedes pulsar sobre cualquiera de ellos para enfocarlo:
-            </p>
-
-            <div class="panel-botones" style="margin-bottom: 12px;">
-                <button type="button" class="btn-enlace btn-cambiar-mapa" data-id="" data-nombre="Todos los centros visibles en el mapa">Ver todos los puntos</button>
-                <button type="button" class="btn-secundario btn-cambiar-mapa" data-id="1" data-nombre="Casa de la Caridad (Pechina / Centro)">1. Casa de la Caridad</button>
-                <button type="button" class="btn-secundario btn-cambiar-mapa" data-id="2" data-nombre="Despensa Solidaria Benimaclet">2. Despensa Benimaclet</button>
-                <button type="button" class="btn-secundario btn-cambiar-mapa" data-id="3" data-nombre="Comedor San José (El Cabanyal)">3. Comedor San José</button>
-                <button type="button" class="btn-secundario btn-cambiar-mapa" data-id="4" data-nombre="Banco de Alimentos (Campanar)">4. Banco de Alimentos</button>
+  <header>
+    <h1>Tu Nevera Sostenible</h1>
+    <p>Aprovechamiento de alimentos y consumo responsable en València</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">1. Inicio y Mi Nevera</a></li>
+      <li><a href="recetas.html">2. La Olla Virtual (Recetas)</a></li>
+      <li><a href="impacto.html">3. Calculadora de Impacto</a></li>
+      <li><a href="donaciones.html" class="activo">4. Red Solidaria y Puntos</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section class="bloque-intro">
+      <h2>4. Red Solidaria y Puntos de Entrega</h2>
+      <p>
+        Consulta los centros de recogida en València, filtra por zona y registra donaciones de alimentos en buen estado.
+      </p>
+    </section>
+    <section class="bloque-intro">
+      <h3>Centros Receptores</h3>
+      <div class="grupo-campo">
+        <label for="filtro-zona-comedor">Filtrar por zona:</label>
+        <select id="filtro-zona-comedor">
+          <option value="todas">Todas las zonas</option>
+          <option value="ciutat-vella">Ciutat Vella / Centro</option>
+          <option value="benimaclet">Benimaclet / Universitats</option>
+          <option value="maritim">Poblats Marítims / Cabanyal</option>
+          <option value="campanar">Campanar</option>
+        </select>
+      </div>
+      <div class="tabla-contenedor">
+        <table id="tabla-comedores">
+          <thead>
+            <tr>
+              <th>Centro</th>
+              <th>Zona</th>
+              <th>Dirección</th>
+              <th>Horario</th>
+              <th>Alimentos Prioritarios</th>
+              <th>Mapa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-zona="ciutat-vella">
+              <td><strong>Casa de la Caridad</strong></td>
+              <td>Ciutat Vella / Centro</td>
+              <td>Carrer de Santa Cruz de Tenerife, 2</td>
+              <td>Lunes a Domingo (9:00 - 18:00)</td>
+              <td>Frescos, legumbres, arroz</td>
+              <td>
+                <a href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Santa+Cruz+de+Tenerife+2+Valencia" target="_blank">
+                  Ver en Maps
+                </a>
+              </td>
+            </tr>
+            <tr data-zona="benimaclet">
+              <td><strong>Despensa Solidaria Benimaclet</strong></td>
+              <td>Benimaclet / Universitats</td>
+              <td>Carrer del Doctor Vicente Pallarés, 14</td>
+              <td>Martes y Jueves (17:00 - 20:00)</td>
+              <td>Fruta, verdura, conservas</td>
+              <td>
+                <a href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Doctor+Vicente+Pallares+14+Valencia" target="_blank">
+                  Ver en Maps
+                </a>
+              </td>
+            </tr>
+            <tr data-zona="maritim">
+              <td><strong>Comedor San José (El Cabanyal)</strong></td>
+              <td>Poblats Marítims / Cabanyal</td>
+              <td>Carrer d'Eugènia Viñes, 88</td>
+              <td>Lunes a Viernes (10:00 - 14:00)</td>
+              <td>Lácteos, pan, aceite</td>
+              <td>
+                <a href="https://www.google.com/maps/search/?api=1&query=Carrer+d+Eugenia+Vines+88+Valencia" target="_blank">
+                  Ver en Maps
+                </a>
+              </td>
+            </tr>
+            <tr data-zona="campanar">
+              <td><strong>Banco de Alimentos de Valencia</strong></td>
+              <td>Campanar</td>
+              <td>Av. de Manuel de Falla, 7</td>
+              <td>Lunes a Sábado (8:30 - 15:00)</td>
+              <td>No perecederos</td>
+              <td>
+                <a href="https://www.google.com/maps/search/?api=1&query=Avenida+de+Manuel+de+Falla+7+Valencia" target="_blank">
+                  Ver en Maps
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <form id="form-donacion">
+        <fieldset>
+          <legend>Registrar Donación</legend>
+          <div class="fila-formulario">
+            <div class="grupo-campo">
+              <label for="donante-nombre">Nombre y apellidos:</label>
+              <input type="text" id="donante-nombre" placeholder="Ej. Carlos Navarro">
             </div>
-
-            <iframe 
-                id="mapa-valencia"
-                class="iframe-responsive"
-                src="mapa-valencia.html"
-                title="Mapa de comedores sociales y bancos de alimentos de València">
-            </iframe>
-
-            <p id="info-marcador-mapa" style="margin-top: 10px; font-weight: bold; color: #1e3a5f;">
-                Visualización actual: Todos los puntos solidarios visibles en el mapa de València.
-            </p>
-        </section>
-
-        <section class="bloque-intro">
-            <h3>Directorio de Centros Receptores</h3>
-            <p style="margin-bottom: 15px;">Filtra los centros según el distrito o zona de València:</p>
-
-            <div class="grupo-campo" style="max-width: 320px; margin-bottom: 20px;">
-                <label for="filtro-zona-comedor">Filtrar por Zona:</label>
-                <select id="filtro-zona-comedor">
-                    <option value="todas">-- Todas las zonas de València --</option>
-                    <option value="ciutat-vella">Ciutat Vella / Centro</option>
-                    <option value="benimaclet">Benimaclet / Universitats</option>
-                    <option value="maritim">Poblats Marítims / Cabanyal</option>
-                    <option value="campanar">Campanar</option>
-                </select>
+            <div class="grupo-campo">
+              <label for="donante-email">Correo electrónico:</label>
+              <input type="email" id="donante-email" placeholder="ejemplo@alumni.upv.es">
             </div>
-
-            <div class="tabla-contenedor">
-                <table id="tabla-comedores">
-                    <thead>
-                        <tr>
-                            <th>Entidad / Centro</th>
-                            <th>Zona</th>
-                            <th>Dirección</th>
-                            <th>Horario de Recepción</th>
-                            <th>Alimentos Prioritarios</th>
-                            <th>Ubicación</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr data-zona="ciutat-vella">
-                            <td><strong>Casa de la Caridad</strong></td>
-                            <td>Ciutat Vella / Centro</td>
-                            <td>Carrer de Santa Cruz de Tenerife, 2</td>
-                            <td>Lunes a Domingo (9:00 - 18:00)</td>
-                            <td>Frescos, legumbres, arroz</td>
-                            <td><button type="button" class="btn-secundario btn-cambiar-mapa" data-id="1" data-nombre="Casa de la Caridad (Pechina / Centro)">Ver en mapa</button></td>
-                        </tr>
-                        <tr data-zona="benimaclet">
-                            <td><strong>Despensa Solidaria Benimaclet</strong></td>
-                            <td>Benimaclet / Universitats</td>
-                            <td>Carrer del Doctor Vicente Pallarés, 14</td>
-                            <td>Martes y Jueves (17:00 - 20:00)</td>
-                            <td>Fruta, verdura, conservas</td>
-                            <td><button type="button" class="btn-secundario btn-cambiar-mapa" data-id="2" data-nombre="Despensa Solidaria Benimaclet">Ver en mapa</button></td>
-                        </tr>
-                        <tr data-zona="maritim">
-                            <td><strong>Comedor San José (El Cabanyal)</strong></td>
-                            <td>Poblats Marítims / Cabanyal</td>
-                            <td>Carrer d'Eugènia Viñes, 88</td>
-                            <td>Lunes a Viernes (10:00 - 14:00)</td>
-                            <td>Lácteos, pan, aceite</td>
-                            <td><button type="button" class="btn-secundario btn-cambiar-mapa" data-id="3" data-nombre="Comedor San José (El Cabanyal)">Ver en mapa</button></td>
-                        </tr>
-                        <tr data-zona="campanar">
-                            <td><strong>Banco de Alimentos de Valencia</strong></td>
-                            <td>Campanar</td>
-                            <td>Av. de Manuel de Falla, 7</td>
-                            <td>Lunes a Sábado (8:30 - 15:00)</td>
-                            <td>Alimentos no perecederos</td>
-                            <td><button type="button" class="btn-secundario btn-cambiar-mapa" data-id="4" data-nombre="Banco de Alimentos (Campanar)">Ver en mapa</button></td>
-                        </tr>
-                    </tbody>
-                </table>
+          </div>
+          <div class="fila-formulario">
+            <div class="grupo-campo">
+              <label for="donante-alimento">Tipo de alimento:</label>
+              <select id="donante-alimento">
+                <option value="Frutas y hortalizas frescas">Frutas y hortalizas frescas</option>
+                <option value="Arroz, pasta y legumbres">Arroz, pasta y legumbres</option>
+                <option value="Pan y productos de panadería">Pan y productos de panadería</option>
+                <option value="Lácteos precintados">Lácteos precintados</option>
+                <option value="Conservas y latas">Conservas y latas</option>
+              </select>
             </div>
-        </section>
-
-        <section>
-            <form id="form-donacion">
-                <fieldset>
-                    <legend>Formulario de Donación de Excedentes de Alimentos</legend>
-
-                    <div class="fila-formulario">
-                        <div class="grupo-campo">
-                            <label for="donante-nombre">Tu Nombre y Apellidos:</label>
-                            <input type="text" id="donante-nombre" placeholder="Ej. Carlos Navarro" required>
-                        </div>
-                        <div class="grupo-campo">
-                            <label for="donante-email">Correo Electrónico:</label>
-                            <input type="email" id="donante-email" placeholder="ejemplo@alumni.upv.es" required>
-                        </div>
-                    </div>
-
-                    <div class="fila-formulario">
-                        <div class="grupo-campo">
-                            <label for="donante-alimento">Tipo de Alimento que Donas:</label>
-                            <select id="donante-alimento">
-                                <option value="Frutas y hortalizas frescas">Frutas y hortalizas frescas</option>
-                                <option value="Arroz, pasta y legumbres">Arroz, pasta y legumbres</option>
-                                <option value="Pan y productos de panadería">Pan y productos de panadería</option>
-                                <option value="Lácteos precintados">Lácteos precintados</option>
-                                <option value="Conservas y latas">Conservas y latas</option>
-                            </select>
-                        </div>
-                        <div class="grupo-campo">
-                            <label for="donante-cantidad">Cantidad aproximada (kg/unidades):</label>
-                            <input type="number" id="donante-cantidad" min="1" max="100" value="3" required>
-                        </div>
-                    </div>
-
-                    <div class="grupo-campo">
-                        <label for="donante-centro">Centro al que deseas entregar:</label>
-                        <select id="donante-centro">
-                            <option value="caridad">Casa de la Caridad (Centro)</option>
-                            <option value="benimaclet">Despensa Solidaria Benimaclet</option>
-                            <option value="sanjose">Comedor San José (El Cabanyal)</option>
-                            <option value="banco">Banco de Alimentos (Campanar)</option>
-                        </select>
-                    </div>
-
-                    <div class="grupo-campo" style="margin-top: 15px;">
-                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
-                            <input type="checkbox" id="donante-condiciones" required>
-                            <span>Confirmo que los alimentos están dentro de fecha apta para el consumo y en buen estado higiénico.</span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn-secundario" style="margin-top: 10px;">Registrar Donación Solidaria</button>
-                </fieldset>
-            </form>
-
-            <div id="mensaje-exito-donacion" class="caja-exito" style="display: none;">
-                <h4>Donación Registrada con Éxito</h4>
-                <p id="detalle-donacion"></p>
+            <div class="grupo-campo">
+              <label for="donante-cantidad">Cantidad (kg/unidades):</label>
+              <input type="number" id="donante-cantidad" min="1" max="100" value="3">
             </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p><strong>Tu Nevera Sostenible</strong> — Proyecto de la parte web</p>
-        <p>Asignatura: Programación Web y Sistemas Inmersivos | Universitat Politècnica de València (UPV)</p>
-        <p style="margin-top: 8px;">
-            <img src="img/logo-upv.jpg" alt="Logotipo UPV" width="120" height="45" style="vertical-align: middle;">
-        </p>
-        <p>Curso 2026-2027</p>
-    </footer>
-
-    <script src="js/donaciones.js"></script>
+          </div>
+          <div class="grupo-campo">
+            <label for="donante-centro">Centro de entrega:</label>
+            <select id="donante-centro">
+              <option value="caridad">Casa de la Caridad (Centro)</option>
+              <option value="benimaclet">Despensa Solidaria Benimaclet</option>
+              <option value="sanjose">Comedor San José (El Cabanyal)</option>
+              <option value="banco">Banco de Alimentos (Campanar)</option>
+            </select>
+          </div>
+          <div class="grupo-campo">
+            <label for="donante-condiciones">
+              <input type="checkbox" id="donante-condiciones">
+              Confirmo que los alimentos están en buen estado y dentro de fecha.
+            </label>
+          </div>
+          <button type="button" id="btn-registrar-donacion">Registrar Donación</button>
+        </fieldset>
+      </form>
+      <div id="mensaje-exito-donacion" class="caja-exito" style="display: none;">
+        <h4>Donación Registrada</h4>
+        <p id="detalle-donacion"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Tu Nevera Sostenible</strong></p>
+    <p>Programación Web y Sistemas Inmersivos — UPV</p>
+    <p><img src="img/logo-upv.jpg" alt="Logotipo UPV" width="120" height="45"></p>
+  </footer>
+  <script src="js/donaciones.js"></script>
 </body>
 </html>

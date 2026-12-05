@@ -1,80 +1,55 @@
-// Responsable: Pablo
-
 document.addEventListener("DOMContentLoaded", function () {
-    const formDonacion = document.getElementById("form-donacion");
-    const inputNombre = document.getElementById("donante-nombre");
-    const inputEmail = document.getElementById("donante-email");
-    const selectAlimento = document.getElementById("donante-alimento");
-    const selectCentro = document.getElementById("donante-centro");
-    const inputCantidad = document.getElementById("donante-cantidad");
-    const checkCondiciones = document.getElementById("donante-condiciones");
-    const mensajeExito = document.getElementById("mensaje-exito-donacion");
-    const textoDetalleDonacion = document.getElementById("detalle-donacion");
+  const formDonacion = document.getElementById("form-donacion");
+  const btnRegistrar = document.getElementById("btn-registrar-donacion");
+  const inputNombre = document.getElementById("donante-nombre");
+  const inputEmail = document.getElementById("donante-email");
+  const selectAlimento = document.getElementById("donante-alimento");
+  const selectCentro = document.getElementById("donante-centro");
+  const inputCantidad = document.getElementById("donante-cantidad");
+  const checkCondiciones = document.getElementById("donante-condiciones");
+  const mensajeExito = document.getElementById("mensaje-exito-donacion");
+  const textoDetalleDonacion = document.getElementById("detalle-donacion");
+  const filtroZona = document.getElementById("filtro-zona-comedor");
+  const tablaComedores = document.getElementById("tabla-comedores");
+  const cuerpoComedores = tablaComedores.getElementsByTagName("tbody")[0];
+  const filasComedores = cuerpoComedores.getElementsByTagName("tr");
 
-    const filtroZona = document.getElementById("filtro-zona-comedor");
-    const filasComedores = document.querySelectorAll("#tabla-comedores tbody tr");
+  btnRegistrar.onclick = function () {
+    const nombre = inputNombre.value.trim();
+    const email = inputEmail.value.trim();
+    const alimento = selectAlimento.value;
+    const centro = selectCentro.options[selectCentro.selectedIndex].text;
+    const cantidad = inputCantidad.value;
 
-    // Validar y enviar formulario de donacion
-    formDonacion.addEventListener("submit", function (evento) {
-        evento.preventDefault();
+    if (nombre === "" || email === "") {
+      alert("Rellena tu nombre y correo electrónico.");
+      return;
+    }
 
-        const nombre = inputNombre.value.trim();
-        const email = inputEmail.value.trim();
-        const alimento = selectAlimento.value;
-        const centro = selectCentro.options[selectCentro.selectedIndex].text;
-        const cantidad = inputCantidad.value;
+    if (!checkCondiciones.checked) {
+      alert("Marca la casilla de confirmación del estado de los alimentos.");
+      return;
+    }
 
-        if (nombre === "" || email === "") {
-            alert("Por favor, rellena tu nombre y correo electronico.");
-            return;
-        }
+    textoDetalleDonacion.textContent =
+      "Gracias, " + nombre + ". Donación registrada: " + cantidad +
+      " de " + alimento + " para " + centro + " (" + email + ").";
+    mensajeExito.style.display = "block";
+    formDonacion.reset();
+  };
 
-        if (!checkCondiciones.checked) {
-            alert("Debes confirmar que los alimentos estan en buen estado.");
-            return;
-        }
+  filtroZona.onchange = function () {
+    const zonaSeleccionada = filtroZona.value;
 
-        textoDetalleDonacion.textContent = `Muchas gracias, ${nombre}. Hemos registrado tu donacion de ${cantidad} kg de "${alimento}" para "${centro}". Te hemos enviado los detalles a ${email}.`;
-        mensajeExito.style.display = "block";
-        mensajeExito.scrollIntoView({ behavior: "smooth" });
+    for (let i = 0; i < filasComedores.length; i++) {
+      const fila = filasComedores[i];
+      const zonaFila = fila.getAttribute("data-zona");
 
-        formDonacion.reset();
-    });
-
-    // Filtrar tabla por zona
-    filtroZona.addEventListener("change", function () {
-        const zonaSeleccionada = filtroZona.value.toLowerCase();
-
-        filasComedores.forEach(function (fila) {
-            const zonaFila = fila.getAttribute("data-zona").toLowerCase();
-
-            if (zonaSeleccionada === "todas" || zonaFila === zonaSeleccionada) {
-                fila.style.display = "";
-            } else {
-                fila.style.display = "none";
-            }
-        });
-    });
-
-    // Gestion de los puntos del mapa
-    const mapaIframe = document.getElementById("mapa-valencia");
-    const textoInfoMapa = document.getElementById("info-marcador-mapa");
-    const botonesMapa = document.querySelectorAll(".btn-cambiar-mapa");
-
-    botonesMapa.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-            const id = boton.getAttribute("data-id");
-            const nombre = boton.getAttribute("data-nombre");
-
-            if (id && id !== "") {
-                mapaIframe.src = "mapa-valencia.html?id=" + id;
-                textoInfoMapa.textContent = "Punto enfocado actualmente: " + nombre + ".";
-            } else {
-                mapaIframe.src = "mapa-valencia.html";
-                textoInfoMapa.textContent = "Visualizacion actual: Todos los puntos solidarios visibles en el mapa de Valencia.";
-            }
-
-            mapaIframe.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-    });
+      if (zonaSeleccionada === "todas" || zonaFila === zonaSeleccionada) {
+        fila.style.display = "";
+      } else {
+        fila.style.display = "none";
+      }
+    }
+  };
 });

@@ -1,52 +1,58 @@
-// Responsable: Edu
-
 document.addEventListener("DOMContentLoaded", function () {
-    const sliderKilos = document.getElementById("slider-kilos");
-    const spanKilosValor = document.getElementById("valor-kilos-slider");
-    const inputPersonas = document.getElementById("input-personas");
-    const selectTipoAlimento = document.getElementById("select-tipo-alimento");
-    const btnCalcular = document.getElementById("btn-calcular-impacto");
+  const sliderKilos = document.getElementById("slider-kilos");
+  const spanKilosValor = document.getElementById("valor-kilos-slider");
+  const inputPersonas = document.getElementById("input-personas");
+  const selectTipoAlimento = document.getElementById("select-tipo-alimento");
+  const resKilosAnio = document.getElementById("res-kilos-anio");
+  const resCo2Anio = document.getElementById("res-co2-anio");
+  const badgeNivel = document.getElementById("badge-nivel-sostenible");
+  const mensajeNivel = document.getElementById("mensaje-nivel");
 
-    const resKilosAnio = document.getElementById("res-kilos-anio");
-    const resCo2Anio = document.getElementById("res-co2-anio");
-    const resEurosAnio = document.getElementById("res-euros-anio");
-    const badgeNivel = document.getElementById("badge-nivel-sostenible");
-    const mensajeNivel = document.getElementById("mensaje-nivel");
+  sliderKilos.oninput = function () {
+    spanKilosValor.textContent = sliderKilos.value + " kg";
+    calcularImpacto();
+  };
 
-    // Actualizar valor del slider al moverlo
-    sliderKilos.addEventListener("input", function () {
-        spanKilosValor.textContent = sliderKilos.value + " kg";
-    });
+  function calcularImpacto() {
+    const kilosSemana = parseFloat(sliderKilos.value);
+    let numPersonas = parseInt(inputPersonas.value, 10);
 
-    function calcularImpacto() {
-        const kilosSemana = parseFloat(sliderKilos.value);
-        const personas = parseInt(inputPersonas.value, 10) || 1;
-        const tipoFactor = parseFloat(selectTipoAlimento.value);
-
-        const kilosTotalesAnio = kilosSemana * 52;
-        const co2Evitado = kilosTotalesAnio * tipoFactor;
-        const dineroAhorrado = kilosTotalesAnio * 3.80;
-
-        resKilosAnio.textContent = Math.round(kilosTotalesAnio);
-        resCo2Anio.textContent = Math.round(co2Evitado);
-        resEurosAnio.textContent = Math.round(dineroAhorrado) + " €";
-
-        // Cambiar nivel segun los kilos salvados
-        if (kilosTotalesAnio >= 200) {
-            badgeNivel.textContent = "Nivel 3: Campeon de la Sostenibilidad";
-            badgeNivel.style.backgroundColor = "#16a34a";
-            mensajeNivel.textContent = "Tu hogar es un referente en aprovechamiento en Valencia.";
-        } else if (kilosTotalesAnio >= 80) {
-            badgeNivel.textContent = "Nivel 2: Guardian de la Huerta";
-            badgeNivel.style.backgroundColor = "#0284c7";
-            mensajeNivel.textContent = "Estas reduciendo significativamente tu huella de carbono.";
-        } else {
-            badgeNivel.textContent = "Nivel 1: Iniciado Verde";
-            badgeNivel.style.backgroundColor = "#eab308";
-            mensajeNivel.textContent = "Con un poco mas de planificacion podras ahorrar mucho mas.";
-        }
+    if (!numPersonas || numPersonas < 1) {
+      numPersonas = 1;
+      inputPersonas.value = 1;
     }
 
-    btnCalcular.addEventListener("click", calcularImpacto);
-    calcularImpacto();
+    const factorCo2 = parseFloat(selectTipoAlimento.value);
+    const nombreTipo = selectTipoAlimento.options[selectTipoAlimento.selectedIndex].text;
+    const kilosTotalesAnio = kilosSemana * 52;
+    const kilosPorPersonaAnio = kilosTotalesAnio / numPersonas;
+    const co2Evitado = kilosTotalesAnio * factorCo2;
+
+    resKilosAnio.textContent = Math.round(kilosTotalesAnio);
+    resCo2Anio.textContent = Math.round(co2Evitado);
+
+    const mediaRedondeada = Math.round(kilosPorPersonaAnio);
+
+    if (kilosPorPersonaAnio >= 75) {
+      badgeNivel.textContent = "Nivel 3: Campeón de la Sostenibilidad";
+      badgeNivel.style.backgroundColor = "#16a34a";
+      mensajeNivel.textContent =
+        "Muy buen ritmo: " + mediaRedondeada + " kg/año por persona (" + nombreTipo + ").";
+    } else if (kilosPorPersonaAnio >= 35) {
+      badgeNivel.textContent = "Nivel 2: Guardián de la Huerta";
+      badgeNivel.style.backgroundColor = "#0284c7";
+      mensajeNivel.textContent =
+        "Buen aprovechamiento: " + mediaRedondeada + " kg/año por persona (" + nombreTipo + ").";
+    } else {
+      badgeNivel.textContent = "Nivel 1: Iniciado Verde";
+      badgeNivel.style.backgroundColor = "#eab308";
+      mensajeNivel.textContent =
+        "Margen de mejora: " + mediaRedondeada + " kg/año por persona (" + nombreTipo + ").";
+    }
+  }
+
+  inputPersonas.onchange = calcularImpacto;
+  selectTipoAlimento.onchange = calcularImpacto;
+
+  calcularImpacto();
 });
