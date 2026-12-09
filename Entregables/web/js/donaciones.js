@@ -12,12 +12,18 @@ const tablaComedores = document.getElementById("tabla-comedores");
 const cuerpoComedores = tablaComedores.getElementsByTagName("tbody")[0];
 const filasComedores = cuerpoComedores.getElementsByTagName("tr");
 
+inputCantidad.onkeydown = function (evento) {
+  if (evento.key === "-" || evento.key === "+") {
+    evento.preventDefault();
+  }
+};
+
 btnRegistrar.onclick = function () {
   const nombre = inputNombre.value.trim();
   const email = inputEmail.value.trim();
   const alimento = selectAlimento.value;
   const centro = selectCentro.options[selectCentro.selectedIndex].text;
-  const cantidad = inputCantidad.value;
+  const cantidad = Number(inputCantidad.value);
 
   if (nombre === "" || email === "") {
     alert("Rellena tu nombre y correo electrónico.");
